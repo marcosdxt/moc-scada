@@ -1,0 +1,36 @@
+Introdução
+
+ Editor de plantas SCADA baseado em Canvas, com react e HTML5
+
+Os requisitos do editor são:
+- editar plantas de supervisório com os mesmos recursos existens em produtos de mercado tais como Elipse SCADA/E3, EBO e Blueplant
+- O intuido desse projeto é ser um guarda-chuva para o desenvolvimento de um componente para editor de planta e visualizador de planta
+- No modo visualizador, o componente deverá exibir a planta em modo "fechado" e permitir atualizar o valor dos controles presentes nele, para alguns com animações, para outros apenas via bind do valor
+- O editor, deverá permitir definir o tamanho da página, que no modo edição será exibida com grid
+- No modo editor, a folha de edição virá acompanha com abas para exibirmos os componentes que quermos inserir na tela, nesta versão
+--- gauge texto
+--- gauge com escala
+--- label
+--- graph
+--- scale (onde definimos uma imagem para cada valor da variave)
+--- cada componente uma vez selecionado será habilitaod no inspector para alterarmos suas propriedades graficas: posiçõa/tamanho/cor/rotação, as propriedades dele: imagem, tempo de atualzia....
+--- veja os componentes existentes nos concorrentes que falamos para fazer uma lista do que dveremos ter
+--- nosso sistema não trablha com tags, ele trabalha com o "plant asset" que é uma estrutura do projeto do tipo map, em que cada item é um objeto com varios atributos, em string, number ou boolean
+--- tambem poderemos ter componentes para navegação entre páginas
+--- o editor deverá permitir redimensionar os controles pelo grid - como num editor dos concorrentes
+--- o editor deverá poder passar para o modo preview, para mostrar como exibirá a tela no modo "run"
+--- teremos botões, para selecionar a action destino
+=== teremos um componente timer que permitirá cadastrar scripts em LUA para interagir com o plant-asset e componentes das telas
+
+
+-----
+Faça uma propoista para começarmos
+Primeiro faça uma analise das features dos concorrentes
+Depois veja se alguma biblioteca para o React nos ajudaria
+Precisamos desenhar fluidamenta, o editor de plantas só rodará em desktop, precisa ser drag-and-drop e 
+A planta não será responsiava em termos de componentes, ela ajustará a escala para o monitor/tela
+Defina como arquitetura extensivel
+Padrões de projeto no estilo do react/ para atualizar as varaiveis/clique em botões e itens do supervisorio definir nossos hooks
+O projeto deve ser componentizado, empregando clean code, design patterns, KISS e todos os padrões da industria par aesse tipo de sisstema
+voce tem todas as permissões e tal.
+vite!

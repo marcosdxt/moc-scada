@@ -1,0 +1,682 @@
+/* ========================================
+   DDP SCADA Editor - Dark Theme
+   ======================================== */
+
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #161625;
+  --bg-tertiary: #1c1c30;
+  --bg-hover: #252540;
+  --bg-active: #2d2d4a;
+  --border-color: #2a2a45;
+  --border-light: #353555;
+  --text-primary: #e2e8f0;
+  --text-secondary: #8892b0;
+  --text-muted: #5a6380;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-dim: rgba(59, 130, 246, 0.15);
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --success: #22c55e;
+  --warning: #eab308;
+  --toolbar-height: 56px;
+  --scrollbar-size: 7px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  font-size: 28px;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ========================================
+   Editor Layout
+   ======================================== */
+
+.editor-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+.editor-main {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ========================================
+   Toolbar
+   ======================================== */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  height: var(--toolbar-height);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 10px;
+  gap: 5px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 26px;
+  background: var(--border-color);
+  margin: 0 5px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 38px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 28px;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toolbar-btn.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.toolbar-btn.danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+}
+
+.toolbar-zoom-label {
+  font-size: 26px;
+  color: var(--text-secondary);
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-tabs {
+  gap: 0;
+}
+
+.page-tab {
+  width: auto !important;
+  padding: 0 14px !important;
+  font-size: 26px;
+  font-weight: 500;
+  border-radius: 5px 5px 0 0 !important;
+}
+
+.page-tab.active {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* ========================================
+   Canvas Container
+   ======================================== */
+
+.editor-canvas-container {
+  width: 100%;
+  height: 100%;
+  background: #0a0a14;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========================================
+   Toolbox - Professional SCADA Palette
+   ======================================== */
+
+.toolbox {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.toolbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toolbox-header-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.toolbox-header-count {
+  font-size: 18px;
+  color: var(--text-muted);
+  background: var(--bg-primary);
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Search bar */
+.toolbox-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.toolbox-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.toolbox-search-input {
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 20px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.toolbox-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.toolbox-search-input:focus {
+  border-color: var(--accent);
+}
+
+.toolbox-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.toolbox-search-clear:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* View mode toggle */
+.toolbox-view-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toolbox-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.toolbox-view-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.toolbox-view-btn.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+/* Empty state */
+.toolbox-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 20px;
+}
+
+/* Content */
+.toolbox-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+/* Category header */
+.toolbox-category-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toolbox-category-header:hover {
+  background: var(--bg-hover);
+}
+
+.toolbox-category-chevron {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.toolbox-category-icon {
+  font-size: 20px;
+}
+
+.toolbox-category-label {
+  flex: 1;
+  text-align: left;
+}
+
+.toolbox-category-count {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 500;
+  background: var(--bg-primary);
+  padding: 2px 9px;
+  border-radius: 10px;
+}
+
+/* ---- GRID VIEW ---- */
+.toolbox-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+  padding: 8px 12px 12px;
+}
+
+.toolbox-item-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: grab;
+  transition: all 0.15s;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+}
+
+.toolbox-item-grid:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-light);
+  color: var(--text-primary);
+}
+
+.toolbox-item-grid:active {
+  cursor: grabbing;
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toolbox-item-grid .toolbox-item-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbox-item-grid .toolbox-item-thumb svg {
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+
+.toolbox-item-grid .toolbox-item-label {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* ---- LIST VIEW ---- */
+.toolbox-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 10px 10px;
+}
+
+.toolbox-item-list {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: grab;
+  transition: all 0.15s;
+  color: var(--text-secondary);
+}
+
+.toolbox-item-list:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toolbox-item-list:active {
+  cursor: grabbing;
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.toolbox-item-list .toolbox-item-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+}
+
+.toolbox-item-list:hover .toolbox-item-thumb {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.toolbox-item-list .toolbox-item-label {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* ---- TOOLTIP ---- */
+.toolbox-tooltip {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  padding: 14px 18px;
+  border-radius: 8px;
+  max-width: 340px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  pointer-events: none;
+  animation: tooltipFadeIn 0.15s ease;
+}
+
+.toolbox-tooltip-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.toolbox-tooltip-text {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+@keyframes tooltipFadeIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(-6px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* ========================================
+   Inspector
+   ======================================== */
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.inspector-id {
+  font-size: 24px;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-family: monospace;
+}
+
+.inspector-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.inspector-section {
+  margin-bottom: 14px;
+}
+
+.inspector-section-title {
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 8px 8px 6px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 8px;
+}
+
+.inspector-group {
+  padding: 4px 8px;
+}
+
+.inspector-label {
+  display: block;
+  font-size: 26px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.inspector-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 28px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.inspector-input:focus {
+  border-color: var(--accent);
+}
+
+.inspector-input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.inspector-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 28px;
+  outline: none;
+  cursor: pointer;
+}
+
+.inspector-select:focus {
+  border-color: var(--accent);
+}
+
+.inspector-checkbox {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.inspector-color-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inspector-color {
+  width: 40px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.inspector-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.inspector-color::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+.inspector-row {
+  display: flex;
+  gap: 8px;
+}
+
+.inspector-row > .inspector-group {
+  flex: 1;
+}
+
+.inspector-hint {
+  font-size: 28px;
+  color: var(--text-muted);
+  padding: 16px;
+  text-align: center;
+}
+
+.inspector-binding {
+  margin-top: 4px;
+}
+
+.inspector-binding-select {
+  font-size: 24px;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+/* ========================================
+   Allotment overrides
+   ======================================== */
+
+.split-view-view {
+  overflow: hidden !important;
+}
+
+.sash-container .sash {
+  background: var(--border-color) !important;
+}
+
+.sash-container .sash:hover,
+.sash-container .sash.active {
+  background: var(--accent) !important;
+}
